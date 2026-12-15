@@ -79,7 +79,7 @@
   function quat(a, b, k) {
     const sign = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0 ? -1 : 1;
     const q = { x: lerp(a.x, sign * b.x, k), y: lerp(a.y, sign * b.y, k), z: lerp(a.z, sign * b.z, k), w: lerp(a.w, sign * b.w, k) };
-    const n = Math.hypot(q.x, q.y, q.z, q.w) || 1;
+    const n = (q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w) ** 0.5 || 1;
     return { x: q.x / n, y: q.y / n, z: q.z / n, w: q.w / n };
   }
   function sample(buf, at) {
@@ -90,7 +90,7 @@
     const k = Math.max(0, Math.min(1, (at - a.at) / (b.at - a.at || 1)));
     // Don't glide across the map when someone respawns.
     const p = a.s.position, r = b.s.position;
-    if (Math.hypot(r.x - p.x, r.y - p.y, r.z - p.z) > 30) return b.s;
+    if ((r.x - p.x) ** 2 + (r.y - p.y) ** 2 + (r.z - p.z) ** 2 > 900) return b.s;
     return {
       ...b.s,
       position: vec(p, r, k),
