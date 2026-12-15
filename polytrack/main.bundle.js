@@ -38792,6 +38792,9 @@ try{Object.defineProperty(window.crypto,"subtle",{value:s,configurable:true})}ca
                           , n = Math.max(0, Math.min(1, t / 5));
                         e.car.setOpacity(n)
                     }
+            if (null != kI(this, $P, "f"))
+                for (const e of kI(this, nI, "f"))
+                    e.setOpacity(Math.max(0, Math.min(1, e.getPosition().distanceTo(kI(this, $P, "f").getPosition()) / 5)))
         }
         ,
         AI = function() {
@@ -38930,7 +38933,7 @@ try{Object.defineProperty(window.crypto,"subtle",{value:s,configurable:true})}ca
                 ), "f")),
                 kI(this, wP, "m", vI).call(this),
                 kI(this, wP, "m", wI).call(this),
-                xI(this, tI, w, "f"),
+                xI(this, tI, w || (window.PTMP ? window.PTMP.attach(f, p, (e => tp.deserialize(e))) : null), "f"),
                 null != kI(this, tI, "f") && kI(this, tI, "f").addCarUpdateCallback((e => {
                     for (let t = 0; t < e.length; t++) {
                         const {carColors: n, carState: i} = e[t];
@@ -38939,6 +38942,7 @@ try{Object.defineProperty(window.crypto,"subtle",{value:s,configurable:true})}ca
                                 position: new bn,
                                 quaternion: new yn
                             },null,null,kI(this, SP, "f"),kI(this, MP, "f"),kI(this, xP, "f"),kI(this, AP, "f"),kI(this, TP, "f"));
+                            e.audioVolume = .2,
                             kI(this, nI, "f").push(e)
                         }
                         const r = kI(this, nI, "f")[t];
@@ -39101,6 +39105,7 @@ try{Object.defineProperty(window.crypto,"subtle",{value:s,configurable:true})}ca
                 for (const e of kI(this, nI, "f"))
                     e.dispose();
                 kI(this, nI, "f").length = 0,
+                kI(this, tI, "f")?.dispose?.(),
                 window.removeEventListener("keydown", kI(this, aI, "f")),
                 window.removeEventListener("keyup", kI(this, sI, "f")),
                 kI(this, oI, "f").dispose(),
